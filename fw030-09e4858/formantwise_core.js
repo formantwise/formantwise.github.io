@@ -43,7 +43,9 @@ export function build_info() {
 /**
  * DECODE AN AUDIO FILE'S BYTES: `bytes` (a `Uint8Array` holding the whole
  * file) -> `{samples, rate, channels, codec, lossy, lossy_audio}` or
- * `{error}`.  Nothing throws.
+ * `{error}`.  Nothing throws, with one known exception: an ADTS AAC whose
+ * first frame header states another sample-rate index than the stream traps
+ * inside the decoder (natively that is a refusal).
  *
  * The host-side half of `wav_path` for a surface that has no filesystem: the
  * SAME reader the binary uses (`hound` first, then praatfan's decoder --
@@ -54,7 +56,7 @@ export function build_info() {
  * AAC decode an f32 ulp apart through wasm's libm (docs/PROTOCOL.md).
  *
  * * `samples` -- a `Float64Array` of CHANNEL 0 at the file's own rate, NOT
- *   centred (the engine removes the DC itself, as it does for any samples).
+ *   centered (the engine removes the DC itself, as it does for any samples).
  * * `channels` -- how many the file had (only channel 0 is returned).
  * * `codec` -- `pcm_s16le`, `pcm_f32le`, `flac`, `nist_sphere`, `mp3`, ...
  * * `lossy` / `lossy_audio` -- for a lossy codec, `true` and the very
@@ -236,6 +238,29 @@ export function prepass(samples, sample_rate, request_json) {
         const ptr0 = passStringToWasm0(request_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.prepass(samples, sample_rate, ptr0, len0);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * `action: "prepass_pool"` — ONE speaker from several recordings: run
+ * [`prepass`] on each, then hand the responses here as `files`.  Reads no
+ * audio, so it takes none.  The answer is the pooled speaker, in `config` and
+ * `speaker`, as [`prepass`] reports one recording's.
+ * @param {string} request_json
+ * @returns {string}
+ */
+export function prepass_pool(request_json) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(request_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.prepass_pool(ptr0, len0);
         deferred2_0 = ret[0];
         deferred2_1 = ret[1];
         return getStringFromWasm0(ret[0], ret[1]);
