@@ -1,12 +1,19 @@
-# formantwise for R: preview 0.2.99.19 (engine 0.3.0-rc19)
+# formantwise for R: preview 0.2.99.20 (engine 0.3.0-rc19)
 
 formantwise is an R package that measures vowel formants. This is a preview
-of the 0.3.0 release (engine 0.3.0-rc19). Its version number, 0.2.99.19,
+of the 0.3.0 release (engine 0.3.0-rc19). Its version number, 0.2.99.20,
 sorts below 0.3.0, so the final release replaces it when you install that.
+
+0.2.99.20 (2026-12-15) fixes a bug in 0.2.99.19: `fw_extract` stopped with
+"undefined columns selected" when a TextGrid tier it copies into the results
+had a name such as `word-tier` or `2nd tier`. Such names are now kept as
+written (use `r[["word-tier"]]`), and so are extra columns you pass to
+`fw_query` or `fw_track`, which 0.2.99.19 renamed (`my-col` became `my.col`).
+The measurements are unchanged.
 
 | file | what it is |
 |---|---|
-| `formantwise_0.2.99.19.tar.gz` | the R package (pure R; the engine is inside it) |
+| `formantwise_0.2.99.20.tar.gz` | the R package (pure R; the engine is inside it) |
 | `SHA256SUMS` | checksum of the file above |
 
 The package is pure R. The formantwise engine ships inside it as
@@ -19,7 +26,7 @@ You need R 4.2 or later. In R:
 
 ```r
 install.packages(c("jsonlite", "V8"))
-install.packages("~/Downloads/formantwise_0.2.99.19.tar.gz",
+install.packages("~/Downloads/formantwise_0.2.99.20.tar.gz",
                  repos = NULL, type = "source")
 ```
 
@@ -33,9 +40,9 @@ first (Debian/Ubuntu: `sudo apt install build-essential`; Fedora/RHEL:
 any distribution: Posit Public Package Manager). `V8` downloads its own
 JavaScript engine when the system has none.
 
-To check the download first, compare `sha256sum formantwise_0.2.99.19.tar.gz`
-(Linux), `shasum -a 256 formantwise_0.2.99.19.tar.gz` (macOS) or
-`certutil -hashfile formantwise_0.2.99.19.tar.gz SHA256` (Windows) with
+To check the download first, compare `sha256sum formantwise_0.2.99.20.tar.gz`
+(Linux), `shasum -a 256 formantwise_0.2.99.20.tar.gz` (macOS) or
+`certutil -hashfile formantwise_0.2.99.20.tar.gz SHA256` (Windows) with
 `SHA256SUMS`.
 
 ## 2. Check that it runs
@@ -89,7 +96,7 @@ package = "formantwise")`.
 citation("formantwise")
 ```
 
-formantwise contributors (2026). formantwise (preview 0.2.99.19, engine
+formantwise contributors (2026). formantwise (preview 0.2.99.20, engine
 0.3.0-rc19) [software]. https://formantwise.org
 
 Every engine answer carries `build` and `config_digest`, which identify the
