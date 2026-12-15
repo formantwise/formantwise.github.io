@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>formantwise for R: preview 0.2.99.19</title>
+<link rel="icon" href="../favicon.png">
+<style>
+	:root {
+		--color-bg: #1a1a1a;
+		--color-surface: #2d2d2d;
+		--color-border: #404040;
+		--color-text: #e0e0e0;
+		--color-text-muted: #888;
+		--color-primary: #4a9eff;
+		color-scheme: dark;
+	}
+	@media (prefers-color-scheme: light) {
+		:root {
+			--color-bg: #ffffff;
+			--color-surface: #f5f5f5;
+			--color-border: #d0d0d0;
+			--color-text: #1a1a1a;
+			--color-text-muted: #666;
+			--color-primary: #2563eb;
+			color-scheme: light;
+		}
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		line-height: 1.55;
+	}
+	header {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1.5rem;
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+	header h1 { font-size: 1.2rem; font-weight: 600; margin: 0; }
+	header .sep { color: var(--color-text-muted); }
+	main { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+	h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.25rem; }
+	a { color: var(--color-primary); text-decoration: none; }
+	a:hover { text-decoration: underline; }
+	code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+	pre {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		padding: 0.75rem 1rem;
+		overflow-x: auto;
+	}
+	pre code { font-size: 0.85rem; }
+	.lead { font-size: 1.05rem; }
+	.downloads { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
+	.download {
+		display: inline-block;
+		padding: 0.55rem 1rem;
+		border: 1px solid var(--color-primary);
+		border-radius: 6px;
+		font-weight: 600;
+	}
+	.download.secondary { border-color: var(--color-border); font-weight: 400; }
+	.sha { word-break: break-all; color: var(--color-text-muted); font-size: 0.85rem; }
+	.muted { color: var(--color-text-muted); }
+	ul { padding-left: 1.25rem; }
+</style>
+</head>
+<body>
+<header>
+	<a href="../formantwise.html">Formantwise</a>
+	<span class="sep">/</span>
+	<h1>Use it in R</h1>
+</header>
+<main>
+	<p class="lead">
+		formantwise is an R package that measures vowel formants. This is
+		<strong>preview 0.2.99.19 of formantwise 0.3.0-rc19</strong>: the same engine as the
+		<a href="../formantwise.html">web page</a>, with the same numbers. Its version number,
+		0.2.99.19, sorts below 0.3.0, so the final release replaces it when you install that.
+	</p>
+
+	<div class="downloads">
+		<a class="download" href="formantwise_0.2.99.19.tar.gz" download>Download formantwise_0.2.99.19.tar.gz</a>
+		<a class="download secondary" href="SHA256SUMS">SHA256SUMS</a>
+		<a class="download secondary" href="INSTALL.md">INSTALL.md</a>
+	</div>
+	<p class="sha">sha256 <code>68ab12e6971e2ff4eec4c6891b53352a0a3c2c7abd3f56f07ee4913f9c975e0f</code> &nbsp;formantwise_0.2.99.19.tar.gz</p>
+
+	<p>
+		The package is pure R. The formantwise engine ships inside it as WebAssembly and runs in R
+		through the <code>V8</code> package, so nothing else needs installing. It works on Linux,
+		Windows and macOS (Intel and Apple Silicon).
+	</p>
+
+	<h2>1. Install the package</h2>
+	<p>You need <strong>R 4.2 or later</strong>. In R:</p>
+	<pre><code>install.packages(c("jsonlite", "V8"))
+install.packages("~/Downloads/formantwise_0.2.99.19.tar.gz",
+                 repos = NULL, type = "source")</code></pre>
+	<p>Adjust the path to wherever you saved the tarball.</p>
+	<p>
+		On Windows and macOS, CRAN provides <code>jsonlite</code> and <code>V8</code> as binaries,
+		so this needs no compiler. On Linux they are compiled from source: if
+		<code>install.packages</code> fails with a compiler error, install the build tools first
+		(Debian/Ubuntu: <code>sudo apt install build-essential</code>; Fedora/RHEL:
+		<code>sudo dnf install gcc gcc-c++ make</code>), or use binary packages (Ubuntu: r2u; any
+		distribution: Posit Public Package Manager). <code>V8</code> downloads its own JavaScript
+		engine when the system has none.
+	</p>
+	<p>
+		To check the download first, compare <code>sha256sum formantwise_0.2.99.19.tar.gz</code>
+		(Linux), <code>shasum -a 256 formantwise_0.2.99.19.tar.gz</code> (macOS) or
+		<code>certutil -hashfile formantwise_0.2.99.19.tar.gz SHA256</code> (Windows) with the
+		sha256 above, or with <a href="SHA256SUMS"><code>SHA256SUMS</code></a>.
+	</p>
+
+	<h2>2. Check that it runs</h2>
+	<pre><code>library(formantwise)
+w  &lt;- system.file("extdata", "busy.wav", package = "formantwise")
+tg &lt;- system.file("extdata", "busy.TextGrid", package = "formantwise")
+fw_extract(w, tg)[, c("label", "F1", "F2", "F3")]</code></pre>
+	<p>
+		This measures the two vowels of a recording of "busy" that ships with the package. You
+		should see <code>ɪ</code> near F1 442 / F2 2232 / F3 2959 Hz and <code>i</code> near
+		F1 386 / F2 2782 / F3 3166 Hz.
+	</p>
+
+	<h2>3. Use it</h2>
+	<p>A WAV file plus a TextGrid with a phone tier:</p>
+	<pre><code>library(formantwise)
+
+# Midpoints of every vowel.  Labels are IPA by default; Praat/MFA ARPABET
+# labels (AA1, IY0, ...) need vowels = "arpabet".
+d &lt;- fw_extract("speaker1.wav", "speaker1.TextGrid", tier = "phones",
+                vowels = "arpabet", points = 0.5)
+head(d)
+
+# Three points per vowel, as fractions of the vowel's duration:
+d3 &lt;- fw_extract("speaker1.wav", "speaker1.TextGrid", tier = "phones",
+                 vowels = "arpabet", points = c(0.2, 0.5, 0.8))</code></pre>
+	<p>
+		The package estimates each file's speaker calibration first; that's the first thing it
+		prints. With several files from one speaker, estimate once and reuse it:
+	</p>
+	<pre><code>spk &lt;- fw_prepass("speaker1_a.wav")
+d   &lt;- fw_extract("speaker1_b.wav", "speaker1_b.TextGrid", speaker = spk)</code></pre>
+	<p>
+		<code>points</code> are fractions: <code>0.5</code> is the midpoint. <code>"50%"</code> also
+		works, but a bare <code>50</code> is an error. Help pages: <code>?fw_extract</code>,
+		<code>?fw_query</code> (formants at given times), <code>?fw_prepass</code>, and
+		<code>vignette("getting-started", package = "formantwise")</code>.
+	</p>
+
+	<h2>How to cite</h2>
+	<pre><code>citation("formantwise")</code></pre>
+	<p>
+		formantwise contributors (2026). formantwise (preview 0.2.99.19, engine 0.3.0-rc19)
+		[software]. https://formantwise.org
+	</p>
+	<p>
+		Every engine answer carries <code>build</code> and <code>config_digest</code>, which
+		identify the exact engine and settings that produced it. In R, each result records them as
+		<code>attr(x, "formantwise_engine")</code> and
+		<code>attr(x, "formantwise_config_json")</code>. Report them with your measurements.
+	</p>
+
+	<h2>Notes</h2>
+	<ul>
+		<li>This is a preview of 0.3.0 (engine 0.3.0-rc19), not the final release. Numbers can
+			still change slightly before the release.</li>
+		<li>Audio: WAV, FLAC, NIST SPHERE, MP3, Ogg Vorbis and AAC are read; Opus is not.</li>
+		<li><code>detect</code> (automatic vowel finding) is experimental and may be removed.</li>
+		<li>Questions: <a href="mailto:contact@formantwise.org">contact@formantwise.org</a>.</li>
+	</ul>
+</main>
+</body>
+</html>
