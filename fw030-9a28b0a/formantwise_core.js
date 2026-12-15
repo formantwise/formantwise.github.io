@@ -81,17 +81,16 @@ export function decode_audio(bytes, name) {
 
 /**
  * `action: "detect"` — broad-class spans and extract-ready `vowel_intervals`
- * from the baked `en-buckeye` artifact.  The action DISPATCHES ON THE
- * ARTIFACT'S FORMAT TAG, not on the export it was called through, so a further
- * artifact kind baked in beside it would be served through this same export.
+ * from a broad-class artifact.  The action DISPATCHES ON THE ARTIFACT'S FORMAT
+ * TAG, not on the export it was called through.  NO ARTIFACT IS BAKED INTO
+ * THIS BUNDLE (the Buckeye-trained `en-buckeye` pair was removed before
+ * 0.3.0) and a browser has no filesystem, so today every call here is
+ * refused (see [`normalize`]); the export stays so the surface is stable.
  *
  * It exists here because the bundle now carries praatfan: the model's features
  * are read off the conditioning tracks, and before 2026-09-11 this bundle had
  * none, so the export would have been one that could only refuse.
  *
- * `model_path` takes the BAKED names only — a browser has no filesystem — so
- * the model this serves is one compiled into the bundle, and `detect_model`
- * in the response names it (sha256 included) exactly as the binary's does.
  * `audio_offset_s` is refused for a BROAD-CLASS `detect` on every transport
  * (the model reads whole-signal tracks and a window truncates them at both
  * ends).
