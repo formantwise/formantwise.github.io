@@ -11,25 +11,25 @@
 		
 		<link href="./_app/immutable/assets/0.Cd2JgyGn.css" rel="stylesheet">
 		<link href="./_app/immutable/assets/5.Dz7vO9UX.css" rel="stylesheet">
-		<link rel="modulepreload" href="./_app/immutable/entry/start.B7ff7aY6.js">
-		<link rel="modulepreload" href="./_app/immutable/chunks/C4zYvhpn.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.C1vWf62c.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/B2wicT9C.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/Cq8vSiRe.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/CO9ziMe3.js">
-		<link rel="modulepreload" href="./_app/immutable/chunks/Br197DHq.js">
-		<link rel="modulepreload" href="./_app/immutable/entry/app.7rUflRD0.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BOsHGf9q.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.CQfwW8Ui.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/C1FmrZbK.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/CV9ZDthy.js">
 		<link rel="modulepreload" href="./_app/immutable/nodes/0.BMIvfXbN.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/Cg7uGiOo.js">
 		<link rel="modulepreload" href="./_app/immutable/nodes/2.BvBYnXrd.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/8HgxdsNw.js">
-		<link rel="modulepreload" href="./_app/immutable/nodes/5.BAhUIEIc.js">
-		<link rel="modulepreload" href="./_app/immutable/chunks/DCsrgwId.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/5.BEek3kKn.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DZJSbCLz.js">
 		<link rel="modulepreload" href="./_app/immutable/chunks/C6HdRvh3.js">
-		<link rel="modulepreload" href="./_app/immutable/chunks/DwbMvJEX.js"><title>Formantwise - Vowel Formant Extraction</title><!-- HEAD_svelte-1i406wz_START --><!-- HEAD_svelte-1i406wz_END -->
+		<link rel="modulepreload" href="./_app/immutable/chunks/CHuGe4bL.js"><title>Formantwise - Vowel Formant Extraction</title><!-- HEAD_svelte-1i406wz_START --><!-- HEAD_svelte-1i406wz_END -->
 	</head>
 	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">     <div class="page svelte-1359xyo"><header class="page-header svelte-1359xyo"><div class="header-left svelte-1359xyo"> <h1 class="svelte-1359xyo" data-svelte-h="svelte-egu84j">Formantwise</h1></div> <div class="header-right svelte-1359xyo"> <a href="r/" rel="external" class="header-link svelte-1359xyo" title="Install the formantwise R package (same engine, same numbers)">Use it in R</a> <span class="status loading svelte-1359xyo" data-svelte-h="svelte-1pmo9wb">Loading engine...</span> <button class="theme-btn svelte-1359xyo" title="Toggle theme"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"></path></svg></button></div></header> <main class="content"><p class="disclaimer svelte-1359xyo">This runs formantwise 0.3 (the resonance engine) in your browser, still under active development. Questions and feedback welcome. The engine reads the audio file itself, with the same reader as the command-line tools, and resamples anything faster than 24 kHz itself, so the page measures the same samples: on a WAV, FLAC or SPHERE file the values are identical to the command-line tools&#39; on the same file and settings. Two exceptions: a recording longer than two minutes is measured in windows, and there F0 (and HNR, intensity, creak) are the window&#39;s, while the formants and bandwidths stay identical; and MP3 and AAC can differ very slightly, because their decoders round differently in the browser. Record the speaker anchor (F3/F4) with your results. Default TSV filenames contain it, and the JSON download holds the full requests and responses needed to reproduce a run.</p>   <section class="section svelte-1359xyo"><h2 class="svelte-1359xyo" data-svelte-h="svelte-a7iem7">1. Audio</h2> <div class="recommend svelte-1359xyo" role="note" data-svelte-h="svelte-1gho8e6"><p class="recommend-title svelte-1359xyo">Long recording, or audio above 16 kHz? Save a 16 kHz mono copy first.</p> <p class="svelte-1359xyo">Do this before anything else: a 16 kHz mono file uses far less memory in the browser
+		<div style="display: contents">     <div class="page svelte-1359xyo"><header class="page-header svelte-1359xyo"><div class="header-left svelte-1359xyo"> <h1 class="svelte-1359xyo" data-svelte-h="svelte-egu84j">Formantwise</h1></div> <div class="header-right svelte-1359xyo"> <a href="r/" rel="external" class="header-link svelte-1359xyo" title="Install the formantwise R package (same engine, same numbers)">Use it in R</a> <span class="status loading svelte-1359xyo" data-svelte-h="svelte-1pmo9wb">Loading engine...</span> <button class="theme-btn svelte-1359xyo" title="Toggle theme"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"></path></svg></button></div></header> <main class="content"><p class="disclaimer svelte-1359xyo">This runs formantwise 0.3 (the resonance engine) in your browser, still under active development. Questions and feedback welcome. The engine reads the audio file itself, with the same reader as the command-line tools, and resamples anything faster than 24 kHz itself, so the page measures the same samples: on a WAV, FLAC or SPHERE file the values are identical to the command-line tools&#39; on the same file and settings, given the same speaker anchor. This page estimates the anchor from the whole file, while the command-line extract estimates it from the labelled intervals, so the two can differ by a few Hz; to compare exactly, pin the anchor (Load speaker here, <code data-svelte-h="svelte-p7p7wl">--speaker-f3</code>/<code data-svelte-h="svelte-1c9qb7c">--speaker-f4</code> on the command line, <code data-svelte-h="svelte-j2o5a4">speaker =</code> in R). Two exceptions: a recording longer than two minutes is measured in windows, and there F0 (and HNR, intensity, creak) are the window&#39;s, while the formants and bandwidths stay identical; and MP3 and AAC can differ very slightly, because their decoders round differently in the browser. Record the speaker anchor (F3/F4) with your results. Default TSV filenames contain it, and the JSON download holds the full requests and responses needed to reproduce a run.</p>   <section class="section svelte-1359xyo"><h2 class="svelte-1359xyo" data-svelte-h="svelte-a7iem7">1. Audio</h2> <div class="recommend svelte-1359xyo" role="note" data-svelte-h="svelte-1gho8e6"><p class="recommend-title svelte-1359xyo">Long recording, or audio above 16 kHz? Save a 16 kHz mono copy first.</p> <p class="svelte-1359xyo">Do this before anything else: a 16 kHz mono file uses far less memory in the browser
 					(especially on phones) and gives the same analysis as the command-line tools run on that
 					same file. Use it as the input for both.
 					<a href="./resample" class="svelte-1359xyo">Resample audio files</a> (in your browser; nothing is uploaded).</p></div>  <div class="drop-zone svelte-1359xyo"><input type="file" accept=".wav,.flac,.sph,.nist,.mp3,.ogg,.oga,.aac" multiple id="audio-input" class="svelte-1359xyo"> <label for="audio-input" class="drop-label svelte-1359xyo" data-svelte-h="svelte-oqkydc">Drop audio file(s) here or click to browse</label></div> <p class="format-note svelte-1359xyo" data-svelte-h="svelte-1gycevm">WAV, FLAC or NIST SPHERE (lossless), or MP3, Ogg Vorbis or AAC (ADTS). The engine reads the
@@ -43,15 +43,15 @@
 			
 			<script>
 				{
-					__sveltekit_1f1q3rn = {
+					__sveltekit_13n69b0 = {
 						base: location.protocol === "data:" ? "" : new URL(".", location.href).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("./_app/immutable/entry/start.B7ff7aY6.js"),
-						import("./_app/immutable/entry/app.7rUflRD0.js")
+						import("./_app/immutable/entry/start.C1vWf62c.js"),
+						import("./_app/immutable/entry/app.CQfwW8Ui.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 2, 5],
