@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>formantwise for R: preview 0.2.99.20</title>
+<title>formantwise for R: preview 0.2.99.21</title>
 <link rel="icon" href="../favicon.png">
 <style>
 	:root {
@@ -81,12 +81,12 @@
 <main>
 	<p class="lead">
 		formantwise is an R package that measures vowel formants. This is
-		<strong>preview 0.2.99.20 of formantwise 0.3.0-rc19</strong>: the same engine as the
+		<strong>preview 0.2.99.21 of formantwise 0.3.0-rc19</strong>: the same engine as the
 		<a href="../formantwise.html">web page</a>, with the same numbers. Its version number,
-		0.2.99.20, sorts below 0.3.0, so the final release replaces it when you install that.
+		0.2.99.21, sorts below 0.3.0, so the final release replaces it when you install that.
 	</p>
 	<p>
-		<strong>0.2.99.20 (2026-12-15)</strong> fixes a bug in 0.2.99.19: <code>fw_extract</code> stopped with
+		<strong>0.2.99.21 (2026-12-22)</strong> only rewords the help. <strong>0.2.99.20 (2026-12-15)</strong> fixes a bug in 0.2.99.19: <code>fw_extract</code> stopped with
 		&ldquo;undefined columns selected&rdquo; when a TextGrid tier it copies into the results had a name
 		such as <code>word-tier</code> or <code>2nd tier</code>. Such names are now kept as written (use
 		<code>r[[&quot;word-tier&quot;]]</code>), and so are extra columns you pass to <code>fw_query</code> or
@@ -95,11 +95,11 @@
 	</p>
 
 	<div class="downloads">
-		<a class="download" href="formantwise_0.2.99.20.tar.gz" download>Download formantwise_0.2.99.20.tar.gz</a>
+		<a class="download" href="formantwise_0.2.99.21.tar.gz" download>Download formantwise_0.2.99.21.tar.gz</a>
 		<a class="download secondary" href="SHA256SUMS">SHA256SUMS</a>
 		<a class="download secondary" href="INSTALL.md">INSTALL.md</a>
 	</div>
-	<p class="sha">sha256 <code>3701e8983076e851c239f35989598d8544c75cf60b0e4e71f1d2357fc56b452d</code> &nbsp;formantwise_0.2.99.20.tar.gz</p>
+	<p class="sha">sha256 <code>7df97f450e8c5e43fb2d3bfe971183c2229efe46afa29e181d72c2ec0d7fc994</code> &nbsp;formantwise_0.2.99.21.tar.gz</p>
 
 	<p>
 		The package is pure R. The formantwise engine ships inside it as WebAssembly and runs in R
@@ -110,7 +110,7 @@
 	<h2>1. Install the package</h2>
 	<p>You need <strong>R 4.2 or later</strong>. In R:</p>
 	<pre><code>install.packages(c("jsonlite", "V8"))
-install.packages("~/Downloads/formantwise_0.2.99.20.tar.gz",
+install.packages("~/Downloads/formantwise_0.2.99.21.tar.gz",
                  repos = NULL, type = "source")</code></pre>
 	<p>Adjust the path to wherever you saved the tarball.</p>
 	<p>
@@ -123,9 +123,9 @@ install.packages("~/Downloads/formantwise_0.2.99.20.tar.gz",
 		engine when the system has none.
 	</p>
 	<p>
-		To check the download first, compare <code>sha256sum formantwise_0.2.99.20.tar.gz</code>
-		(Linux), <code>shasum -a 256 formantwise_0.2.99.20.tar.gz</code> (macOS) or
-		<code>certutil -hashfile formantwise_0.2.99.20.tar.gz SHA256</code> (Windows) with the
+		To check the download first, compare <code>sha256sum formantwise_0.2.99.21.tar.gz</code>
+		(Linux), <code>shasum -a 256 formantwise_0.2.99.21.tar.gz</code> (macOS) or
+		<code>certutil -hashfile formantwise_0.2.99.21.tar.gz SHA256</code> (Windows) with the
 		sha256 above, or with <a href="SHA256SUMS"><code>SHA256SUMS</code></a>.
 	</p>
 
@@ -169,7 +169,7 @@ d   &lt;- fw_extract("speaker1_b.wav", "speaker1_b.TextGrid", speaker = spk)</co
 	<h2>How to cite</h2>
 	<pre><code>citation("formantwise")</code></pre>
 	<p>
-		formantwise contributors (2026). formantwise (preview 0.2.99.20, engine 0.3.0-rc19)
+		formantwise contributors (2026). formantwise (preview 0.2.99.21, engine 0.3.0-rc19)
 		[software]. https://formantwise.org
 	</p>
 	<p>
